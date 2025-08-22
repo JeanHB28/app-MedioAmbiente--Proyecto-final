@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Permitir conexiones HTTPS a dominios específicos -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">adamix.net</domain>
+        <domain includeSubdomains="true">www.youtube.com</domain>
+        <domain includeSubdomains="true">youtube.com</domain>
+        <domain includeSubdomains="true">img.youtube.com</domain>
+        <domain includeSubdomains="true">googlevideo.com</domain>
+        <domain includeSubdomains="true">googleapis.com</domain>
+        <domain includeSubdomains="true">maps.googleapis.com</domain>
+    </domain-config>
+    
+    <!-- Configuración base para todas las conexiones -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <!-- Confiar en CAs del sistema -->
+            <certificates src="system"/>
+            <!-- Confiar en CAs de usuario (para desarrollo) -->
+            <certificates src="user"/>
+        </trust-anchors>
+    </base-config>
+    
+    <!-- Configuración de debug (solo en desarrollo) -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system"/>
+            <certificates src="user"/>
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>
